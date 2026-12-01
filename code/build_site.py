@@ -75,14 +75,6 @@ def figure(src, title, caption):
 </figure>"""
 
 
-def empty_tab(method):
-    """A tab that exists in the navigation but has no content yet."""
-    return f"""<h2>{method}</h2>
-<div class="placeholder">
-  <p>This section has not been added yet.</p>
-</div>"""
-
-
 # ----------------------------------------------------------------------
 # INTRODUCTION
 # ----------------------------------------------------------------------
@@ -254,27 +246,111 @@ arrives as prose and has to be read before it can be counted at all. For most
 of the period both records have existed, reading hundreds of thousands of
 accounts was simply not something anyone could afford to do.</p>
 
-<h2>Ten questions this project sets out to answer</h2>
+<h2>Q&amp;A</h2>
+
+<p>The ten questions below were set at the start of the project. Each is followed
+by the answer the work produced, in plain terms. One question could not be
+answered, and the reason is given.</p>
+
 <ol class="questions">
-  <li>Does a higher crash-test star rating correspond to fewer safety complaints
-      once a vehicle is on the road?</li>
-  <li>Which vehicle systems generate the most owner complaints, and which generate
-      the most <em>dangerous</em> complaints?</li>
-  <li>Are some vehicle segments — trucks, sport-utility vehicles, sedans, minivans —
-      systematically more prone to fire, crash, or injury reports than others?</li>
-  <li>How does estimated rollover probability relate to a vehicle's overall safety
-      score, and does it predict real-world harm?</li>
-  <li>Do electrified vehicles fail differently from petrol vehicles, and are their
-      failures more or less harmful when they occur?</li>
-  <li>How long after an incident do owners actually report it, and does that delay
-      differ by how serious the incident was?</li>
-  <li>At what point in a vehicle's life do safety problems tend to emerge?</li>
-  <li>Do complaints reliably precede recalls, and how much warning does the
-      complaint record give before formal action is taken?</li>
-  <li>Can vehicles be grouped into meaningful safety profiles using their combined
-      testing and ownership records, rather than by manufacturer or body style?</li>
-  <li>Which measurable characteristics best predict whether a reported problem will
-      involve a crash, a fire, or an injury?</li>
+  <li><p><b>Does a higher crash-test star rating correspond to fewer safety
+      complaints once a vehicle is on the road?</b></p>
+      <p>No. Across the 229 vehicles studied, the star rating had almost no
+      connection with how often owners complained, how often their complaints
+      involved a crash, or how serious those complaints were. Knowing a vehicle's
+      stars was barely more useful for guessing its share of crash complaints
+      than simply assuming the average. Part of the reason is that the scale has
+      little room to separate cars: 85% of the vehicles hold four and a half
+      stars or more.</p></li>
+
+  <li><p><b>Which vehicle systems generate the most owner complaints, and which
+      generate the most <em>dangerous</em> complaints?</b></p>
+      <p>The most complained-about systems are electrical faults, the
+      transmission, the engine and the steering. The most dangerous are different
+      ones. Airbag complaints stand far above everything else: 39% of them
+      describe a crash and 28% an injury, partly because an airbag usually comes
+      to an owner's attention when it is needed or fails in a collision. Problems
+      with speed control and unintended acceleration (15% involving a crash) and
+      with brakes (10%) come next.</p></li>
+
+  <li><p><b>Are some vehicle segments &mdash; trucks, sport-utility vehicles,
+      sedans, minivans &mdash; systematically more prone to fire, crash, or injury
+      reports than others?</b></p>
+      <p>Yes, and the three kinds of harm do not line up. Complaints about hybrids
+      (13%) and electric vehicles (9%) most often describe a crash, and minivans
+      least often (under 3%). Fire is a different story: luxury vehicles and trucks
+      have the highest share of fire reports, while electric vehicles and hybrids
+      have the lowest. Injury reports are most common for hybrids and least common
+      for minivans and sport-utility vehicles.</p></li>
+
+  <li><p><b>How does estimated rollover probability relate to a vehicle's overall
+      safety score, and does it predict real-world harm?</b></p>
+      <p>Vehicles that are more likely to tip over do tend to earn lower overall
+      scores, which mostly reflects tall trucks and large sport-utility vehicles.
+      Rollover probability does not, however, predict harm in ordinary ownership:
+      the vehicles most likely to roll over were not the ones whose complaints most
+      often involved a crash or an injury, and if anything the pattern ran slightly
+      the other way.</p></li>
+
+  <li><p><b>Do electrified vehicles fail differently from petrol vehicles, and are
+      their failures more or less harmful when they occur?</b></p>
+      <p>They fail differently. Electric vehicles draw far fewer complaints about
+      engines and transmissions and many more about electrical systems and
+      automatic emergency braking, which alone accounts for one electric-vehicle
+      complaint in six. Their complaints describe a crash about twice as often as
+      those for petrol vehicles, but a fire only about half as often, which runs
+      against the common fear that battery vehicles are especially fire-prone. The
+      most heavily recalled and investigated group of vehicles in the project was
+      also mostly electric.</p></li>
+
+  <li><p><b>How long after an incident do owners actually report it, and does that
+      delay differ by how serious the incident was?</b></p>
+      <p>The typical report arrives eleven days after the incident, and nearly half
+      arrive within a week, but some take years. Reports of crashes and injuries
+      arrive at about the same pace as ordinary faults. Reports of fatal incidents
+      are the exception, taking a typical forty days, presumably because they are
+      often filed by someone else once the immediate aftermath has passed.</p></li>
+
+  <li><p><b>At what point in a vehicle's life do safety problems tend to
+      emerge?</b></p>
+      <p>Early. Reported problems peak in the first two years of a vehicle's life
+      and decline steadily after that, with two in five occurring before the vehicle
+      is three years old. Part of this is genuine early failure and part is that
+      owners of newer vehicles are more likely to report problems at all.</p></li>
+
+  <li><p><b>Do complaints reliably precede recalls, and how much warning does the
+      complaint record give before formal action is taken?</b></p>
+      <p>This question could not be answered. Measuring the warning a complaint
+      gives would require linking each complaint to the specific recall that later
+      fixed the same defect. The two records describe the failing part in different
+      words and share no common identifier, so building that link reliably would
+      have needed careful matching by hand, which was beyond the scope of this
+      project. The information needed is all present in the data gathered, so it
+      remains a promising question for future work.</p></li>
+
+  <li><p><b>Can vehicles be grouped into meaningful safety profiles using their
+      combined testing and ownership records, rather than by manufacturer or body
+      style?</b></p>
+      <p>Yes, with an important caveat. Grouping vehicles purely by their safety
+      records produced seven recognisable profiles, among them a group made up
+      entirely of trucks and large sport-utility vehicles, a group of recent
+      vehicles with full driver-assistance equipment, a group with an unusually
+      high share of crash and injury reports, and a heavily recalled group that was
+      mostly electric. The caveat is that vehicles shade into one another rather
+      than falling into clean groups, so there is no distinct category of dangerous
+      cars.</p></li>
+
+  <li><p><b>Which measurable characteristics best predict whether a reported
+      problem will involve a crash, a fire, or an injury?</b></p>
+      <p>For crashes, by far the best predictor is the owner's own description of
+      what happened: reading those words correctly picks out about two in three
+      crash reports, and five in six of the reports it flags genuinely involve a
+      crash. Among the vehicle's own characteristics, the part that failed matters
+      most &mdash; airbags, then speed control and brakes &mdash; followed by the
+      vehicle's age, while the crash-test rating contributes almost nothing. Even
+      the most thorough approach using only those characteristics found barely a
+      third of crash reports. Fire and injury were not predicted separately, so
+      that part of the question remains open.</p></li>
 </ol>
 """
 
@@ -2315,19 +2391,731 @@ three with five in six of its flags correct, is the better choice by a wide
 margin.</p>
 """
 
-CONCLUSIONS = """<h2>Conclusions</h2>
-<p class="lede">This section closes the project's story in plain language, without
-technical vocabulary, once all the analysis is complete.</p>
+GB_TAB = f"""<h2>Gradient Boosting</h2>
+
+<p class="lede">AdaBoost improved on a single tree by reweighting the complaints
+each stump got wrong. Gradient boosting takes the same idea further: every new
+tree is aimed directly at the errors that remain, and the whole model is a
+running total of small corrections.</p>
+
+<h2>Overview</h2>
+
+<p>Gradient boosting builds its model as a <b>running sum of small trees</b>. It
+starts from a single constant guess, for a classifier the overall log-odds of a
+crash, and then adds trees one at a time:
+<i>F</i><sub>m</sub>(<i>x</i>) = <i>F</i><sub>m&minus;1</sub>(<i>x</i>) +
+&nu; &middot; <i>h</i><sub>m</sub>(<i>x</i>), where <i>h</i><sub>m</sub> is the new
+tree and &nu; is the learning rate. Each tree is shallow, usually a few levels
+deep, so on its own it captures only a coarse pattern. The strength comes from
+the accumulation: hundreds of coarse corrections, each one built after looking at
+everything the previous ones still get wrong.</p>
+
+{figure("gb_concept_running_sum.png",
+        "A model built as a running sum of small trees",
+        "After one tree the fit is a crude step; after three it has the rough shape; "
+        "by sixty it follows the data closely. Every panel is the previous one plus "
+        "a small tree, scaled down by the learning rate.")}
+
+<p><b>Why each tree is fitted to the negative gradient.</b> What a new tree
+should predict is decided by the loss function, the measure of how wrong the
+current model is. Gradient boosting computes, for every training row, the
+gradient of that loss with respect to the current prediction, which says which
+way and how strongly the prediction should move to reduce the loss. The new tree
+is fitted to the <b>negative gradient</b>, so adding it moves every prediction a
+step downhill. For squared-error loss, &frac12;(<i>y</i> &minus;
+<i>F</i>)<sup>2</sup>, the negative gradient is exactly <i>y</i> &minus;
+<i>F</i>: the <b>ordinary residuals</b>, which is why gradient boosting is often
+described as fitting trees to residuals. For the yes-or-no crash label used here
+the loss is log loss, and its negative gradient is the label minus the predicted
+probability, a residual on the probability scale. The same machinery works for
+any loss that can be differentiated, which is where the "gradient" in the name
+comes from.</p>
+
+{figure("gb_concept_residuals.png",
+        "One boosting step: residuals are the negative gradient",
+        "The current model misses each point by a residual, and for squared-error "
+        "loss those residuals are exactly the negative gradient. The next small tree "
+        "is fitted to the residuals and added, so the errors it captures are removed "
+        "from the model.")}
+
+<p><b>The learning rate and overfitting.</b> The learning rate &nu; scales every
+tree before it is added. A small rate means each tree corrects only part of the
+remaining error, so more trees are needed, but the model approaches the data
+gradually and usually generalises better. A large rate learns quickly and
+overshoots sooner. Either way, adding trees never stops improving the fit to the
+<i>training</i> data, because each tree is built to reduce the training loss,
+so eventually the trees start fitting noise: individual quirks of the training
+complaints that do not repeat in new ones. Error on held-out data then stops
+falling and starts to rise. That is why the number of trees is a setting to be
+chosen on validation data, never simply made as large as possible, and why the
+learning rate and the number of trees must be tuned together.</p>
+
+{figure("gb_concept_learning_rate.png",
+        "Training and held-out error as trees are added",
+        "Training error keeps falling for both learning rates. Error on new data "
+        "falls slowly at the small rate, reaching its lowest point after about seventy "
+        "trees before creeping up again, while at the large rate it bottoms out within "
+        "a few trees and then climbs sharply as the extra trees fit noise.")}
+
+<p><b>How it is used here.</b> The task, the 29 features and the
+train/validation/test rows are identical to the AdaBoost and Decision Trees tabs:
+predict whether a complaint involved a crash from the vehicle and report
+attributes, without reading the narrative. That makes the comparison with
+AdaBoost exact, and the difference between them a direct measure of what
+gradient-based boosting with deeper trees adds over reweighted stumps.</p>
+
+<h2>Data Prep</h2>
+
+<p>Gradient boosting is supervised, so it needs <b>labelled data</b>: the label
+is the crash field on the federal complaint form, recorded fact rather than
+interpretation. The data are the 80,615 complaints that could be joined to a
+rated vehicle.</p>
+
+<p><b>Columns used.</b> Nine numeric columns describe the vehicle and the report:
+vehicle age at the incident, days taken to report it, model year, overall
+crash-test rating, rollover probability, whether forward-collision warning and
+lane-departure warning are standard, the vehicle's recall count, and the length
+of the narrative in words. Two columns are categorical: the body segment and the
+component the complaint concerns. scikit-learn's gradient boosting accepts only
+numbers, so both were <b>one-hot encoded</b>, each category becoming its own 0/1
+column, with the long tail of rare components grouped as
+<code>cmp_OTHER</code>. That gives 29 numeric features. The narrative text itself
+is not used.</p>
+
+{figure("gb_sample_before.png",
+        "BEFORE encoding: the labelled data with two text columns",
+        "Segment and component are still words, which the model cannot split on. "
+        "Every other column is already numeric, and the label sits in the last "
+        "column.")}
+
+{figure("gb_sample_encoded.png",
+        "AFTER one-hot encoding: every category is a 0/1 column",
+        "Each complaint has a 1 in exactly one segment column and one component "
+        "column. A subset of the 29 columns is shown.")}
+
+<p><b>Train, validation and test.</b> The split is the same <b>75/25 stratified
+split with the same seed</b> used on the Decision Trees and AdaBoost tabs, giving
+60,461 training and 20,154 testing complaints with the same 4.72% crash rate;
+it is produced by the same code, imported rather than copied. The two sets are
+disjoint, which the code checks, because gradient boosting can drive its
+training error almost arbitrarily low and would look excellent on rows it had
+already seen. A further 20% of the training set, 12,093 complaints, was held out
+as a <b>validation set</b> for choosing settings, so every choice below was made
+without touching the test set.</p>
+
+{figure("gb_sample_train.png",
+        "The gradient boosting training set",
+        "60,461 complaints, of which 12,093 were held out for validation while "
+        "settings were chosen. The final model was refitted on all of them.")}
+
+{figure("gb_sample_test.png",
+        "The gradient boosting testing set",
+        "20,154 complaints, identical to the AdaBoost and Part 3 tree test sets. "
+        "None of them played any part in fitting or tuning.")}
+
 <div class="callout">
-  <p><b>This section is completed in Module 5.</b> It will present what the work
-  found, written for a general reader with no background in the subject, and
-  supported by images rather than tables of numbers.</p>
+  <p><b>Data and code.</b>
+  Raw data: <a href="{BLOB}/data/raw">data/raw/</a> &middot; cleaned source tables:
+  <a href="{RAW_GH}/data/clean/complaints_clean.csv.gz">complaints_clean.csv.gz</a>,
+  <a href="{RAW_GH}/data/clean/vehicle_model_year.csv">vehicle_model_year.csv</a></p>
+  <p>Labelled data before encoding:
+  <a href="{RAW_GH}/data/clean/ada_labeled_before_encoding.csv">ada_labeled_before_encoding.csv</a> &middot;
+  after encoding: <a href="{RAW_GH}/data/clean/ada_labeled_encoded.csv">ada_labeled_encoded.csv</a> &middot;
+  training sample: <a href="{RAW_GH}/data/clean/gb_train_sample.csv">gb_train_sample.csv</a> &middot;
+  testing sample: <a href="{RAW_GH}/data/clean/gb_test_sample.csv">gb_test_sample.csv</a></p>
+  <p>Validation curves: <a href="{RAW_GH}/data/clean/gb_validation_curves.csv">gb_validation_curves.csv</a> &middot;
+  chosen settings: <a href="{RAW_GH}/data/clean/gb_chosen_settings.csv">gb_chosen_settings.csv</a> &middot;
+  feature importance: <a href="{RAW_GH}/data/clean/gb_feature_importance.csv">gb_feature_importance.csv</a> &middot;
+  test metrics: <a href="{RAW_GH}/data/clean/gb_results.csv">gb_results.csv</a></p>
+  <p>Code: <a href="{BLOB}/code/gradient_boosting_analysis.py">gradient_boosting_analysis.py</a>
+  (data preparation shared with <a href="{BLOB}/code/adaboost_analysis.py">adaboost_analysis.py</a>)
+  &middot; <a href="{BLOB}/notebooks/gradient_boosting.ipynb">gradient_boosting.ipynb</a></p>
 </div>
-<div class="placeholder">
-  <p>The conclusions will answer the ten questions posed in the Introduction,
-  state plainly which of them the data could and could not settle, and set out what
-  a car buyer and a regulator should each take away from the result.</p>
-</div>"""
+
+<h2>Code</h2>
+
+<p>The analysis is Python, in
+<a href="{BLOB}/code/gradient_boosting_analysis.py">gradient_boosting_analysis.py</a>,
+using scikit-learn's <code>GradientBoostingClassifier</code>, which fits
+regression trees to the negative gradient of log loss. The data preparation,
+split and validation slice are imported from the AdaBoost script so the two
+models cannot drift apart. Each combination of settings is fitted once with 600
+trees, and <code>staged_predict_proba</code> returns the validation predictions
+after every single tree, so the full "error as trees are added" curve comes from
+one fit. Validation loss is measured with <code>log_loss</code>.</p>
+
+<h2>Results</h2>
+
+<h3>Tuning on the validation set</h3>
+
+<p>Two settings were tuned: the <b>learning rate</b> (0.03, 0.1, 0.3) and the
+<b>depth of each tree</b> (2, 3, 5, 7), with up to 600 trees for every
+combination. The selection measure was validation <b>log loss</b>, the loss that
+gradient boosting itself minimises, which rewards well-calibrated probabilities
+and shows overfitting directly as a rise in the curve. The number of trees was
+read off as the point where each curve reaches its minimum.</p>
+
+{figure("gb_fig_validation_curves.png",
+        "Validation error as trees are added, for every learning rate and depth",
+        "At learning rate 0.03 every curve is still flat or falling at 600 trees, "
+        "while at 0.3 the deeper trees reach their best within about a dozen trees "
+        "and then deteriorate rapidly. The lowest validation loss of all, 0.14295, "
+        "came from learning rate 0.1 with depth-5 trees after 95 trees.")}
+
+<p>The chosen settings were <b>learning rate 0.1, depth 5, 95 trees</b>. The
+neighbouring options tell the same story from both sides. A smaller learning rate
+with the same depth needed 337 trees to come within 0.0002 of the same loss, while
+deeper trees or a larger rate overshot quickly: at learning rate 0.3 with depth 7
+the best validation loss came after only 11 trees and had nearly doubled, from
+0.156 to 0.291, by 600.</p>
+
+{figure("gb_fig_overfitting.png",
+        "Training and validation loss: what overfitting looks like",
+        "With the chosen settings, training loss keeps falling for all 600 trees while "
+        "validation loss bottoms out at 95 and then drifts upward. With the most "
+        "aggressive settings the gap opens almost at once: training loss falls close to "
+        "zero while validation loss climbs steeply, which is the model memorising the "
+        "training complaints.")}
+
+<p>As with AdaBoost, the default cut-off of 0.5 turned out to be poorly suited to
+a class this rare: very few complaints ever reach a 50% predicted chance of a
+crash, so at 0.5 the model flags too few and validation F1 is only 0.310. The
+<b>cut-off was therefore chosen on the same validation set</b> as the value that
+maximises F1 on the Crash class.</p>
+
+{figure("gb_fig_threshold.png",
+        "Choosing the decision cut-off on validation data",
+        "Lowering the cut-off below 0.5 trades some precision for much more recall. "
+        "F1 peaks at 0.418 when a complaint is flagged as a crash once its predicted "
+        "probability exceeds 0.260.")}
+
+<h3>The held-out test, against AdaBoost</h3>
+
+<p>With every setting fixed, the model was refitted on all 60,461 training
+complaints and scored once on the 20,154 test complaints &mdash; exactly the rows
+AdaBoost and the Part 3 tree were tested on.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model, same 20,154 test complaints</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Gradient boosting: 95 trees, depth 5, learning rate 0.1</b></td><td>95.27%</td><td>0.498</td><td><b>0.330</b></td><td><b>0.397</b></td></tr>
+    <tr><td>AdaBoost: 126 stumps, learning rate 1.0 (Part 4)</td><td>94.81%</td><td>0.428</td><td>0.294</td><td>0.349</td></tr>
+    <tr><td>Decision tree, Gini, depth 3 (Part 3)</td><td>88.22%</td><td>0.199</td><td>0.495</td><td>0.284</td></tr>
+    <tr><td>Gradient boosting at the default cut-off of 0.5</td><td><b>95.78%</b></td><td><b>0.683</b></td><td>0.197</td><td>0.305</td></tr>
+    <tr><td>Majority-class baseline</td><td>95.28%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+{figure("gb_fig_confusion.png",
+        "Confusion matrix, gradient boosting",
+        "Of 951 crash complaints in the test set, 314 are found and 637 are missed, "
+        "while 317 of the 19,203 non-crash complaints are wrongly flagged. Almost "
+        "exactly half of everything the model flags is a genuine crash.")}
+
+{figure("gb_fig_vs_adaboost.png",
+        "Gradient boosting against AdaBoost and the Part 3 tree",
+        "Gradient boosting beats AdaBoost on every measure: accuracy, precision, "
+        "recall and F1. The Part 3 tree still finds more crashes, but at the cost of "
+        "four false alarms for every crash it catches.")}
+
+<p><b>Gradient boosting beats AdaBoost on every measure.</b> F1 on the crash
+class rises from 0.349 to 0.397, a gain of 0.048 or about 14%; precision rises
+from 0.428 to 0.498 and recall from 0.294 to 0.330, so it finds more crashes
+<i>and</i> raises fewer false alarms, flagging 631 complaints against AdaBoost's
+654. Accuracy rises from 94.81% to 95.27%, level with the baseline. The ranking
+quality behind those numbers improved more clearly still: test average precision
+is 0.375, against 0.318 for AdaBoost. Two differences explain the gain. Each
+gradient-boosting tree has five levels rather than one, so it can represent
+combinations of attributes, such as an older vehicle with a particular component,
+that a stump cannot. And every tree is fitted to precisely how wrong the current
+probabilities are, rather than to a reweighted version of right-or-wrong, which
+lets the model make fine corrections instead of coarse votes. Against the Part 3
+tree the margin is wider: +0.113 in F1 and seven points of accuracy.</p>
+
+{figure("gb_fig_importance.png",
+        "Which attributes the boosted trees relied on",
+        "The airbag indicator still dominates with 38% of the total, but the deeper "
+        "trees also make substantial use of reporting delay, vehicle age, narrative "
+        "length and rollover probability. The overall crash-test rating barely "
+        "registers.")}
+
+<h2>Conclusions</h2>
+
+<p>Gradient boosting produced the best result so far from a vehicle's attributes
+alone, and it did so by finding something the stump-based model could not: that
+the attributes matter in combination. The airbag question still carries more
+weight than anything else, but the deeper trees lean far more on how long the
+owner took to report the problem, how old the vehicle was, how much the owner
+wrote and how likely the vehicle is to roll over. Those details mean little one
+at a time; together they sharpen the picture enough to make half of the model's
+alarms genuine crashes.</p>
+
+<p>The overfitting experiments carry a lesson of their own about this kind of
+data. Given enough freedom, the model memorised the training complaints almost
+perfectly while getting steadily worse on new ones, and it took fewer than a
+dozen trees for that to begin with the most aggressive settings. Owner reports
+are noisy, written by different people about different moments, and any
+approach that chases every detail of them will mistake individual quirks for
+patterns. The settings that worked best were the restrained ones.</p>
+
+<p>Even so, the ceiling remains low. The best attribute-based model finds one
+crash in three and is right about half the time it raises an alarm, while the
+crash-test rating, the one safety number every buyer sees, contributes almost
+nothing to it. Whether an incident ended in a collision is still recorded far more
+clearly in what the owner wrote than in anything known about the vehicle.</p>
+"""
+
+XGB_TAB = f"""<h2>XGBoost</h2>
+
+<p class="lede">XGBoost is gradient boosting with two additions that matter in
+practice: a penalty that discourages complicated trees, built into the very
+quantity it optimises, and early stopping, which ends training as soon as a
+validation set stops improving.</p>
+
+<h2>Overview</h2>
+
+<p>XGBoost (eXtreme Gradient Boosting) builds the same running sum of trees as
+gradient boosting, each one correcting the errors of the sum so far. What it adds
+starts with the objective it minimises. Plain gradient boosting minimises the
+training loss alone. XGBoost minimises a <b>regularised objective</b>:</p>
+
+<p style="text-align:center"><b>Obj</b> = &Sigma;<sub>i</sub> loss(<i>y</i><sub>i</sub>,
+<i>&#375;</i><sub>i</sub>) + &Sigma;<sub>trees</sub> [ &gamma; <i>T</i> +
+&frac12; &lambda; &Sigma;<sub>j</sub> <i>w</i><sub>j</sub><sup>2</sup> ]</p>
+
+<p>where <i>T</i> is the number of leaves in a tree and <i>w</i><sub>j</sub> is
+the value, or weight, that leaf <i>j</i> adds to the prediction. The two penalty
+terms each target a different way a tree can overfit.</p>
+<ul>
+  <li><b>&gamma;, a penalty on the number of leaves.</b> Every extra leaf costs
+      &gamma;. When the algorithm considers a split, it keeps it only if the
+      reduction in loss exceeds &gamma;, so splits that buy only a trivial
+      improvement are pruned. A larger &gamma; produces smaller, more conservative
+      trees.</li>
+  <li><b>&lambda;, an L2 penalty on large leaf weights.</b> With this penalty the
+      best weight for a leaf works out to <i>w</i>* = &minus;<i>G</i> /
+      (<i>H</i> + &lambda;), where <i>G</i> and <i>H</i> are the summed first and
+      second derivatives of the loss for the rows in that leaf. Raising &lambda;
+      shrinks every leaf's contribution toward zero, which matters most for
+      leaves holding only a few rows, exactly where an extreme weight would be
+      fitting noise.</li>
+</ul>
+
+{figure("xgb_concept_objective.png",
+        "What the two penalties in XGBoost's objective do",
+        "On the left, a larger &lambda; pulls the optimal leaf weight toward zero, "
+        "so no single leaf can make an extreme correction. On the right, only splits "
+        "whose loss reduction beats &gamma; are kept; the rest are pruned before the "
+        "tree grows them.")}
+
+<p><b>Early stopping.</b> The second addition decides how many trees to build.
+XGBoost scores a held-out validation set after every round, and if the
+validation score has not improved for a set number of rounds, called the
+patience, it stops and keeps the trees up to the best round it saw. This
+replaces guessing the number of trees in advance, and it is a direct guard
+against the overfitting described on the gradient boosting tab: training stops
+at the point where extra trees begin to help the training data and hurt
+everything else. Because early stopping makes its decision on validation data,
+that data must be kept separate from the test set, or the test score would no
+longer be an honest measure.</p>
+
+{figure("xgb_concept_early_stopping.png",
+        "Early stopping on this project's validation set",
+        "Training loss keeps falling with every round, but validation loss flattens "
+        "and stops improving. XGBoost keeps the trees up to the best validation round "
+        "and stops after a further 100 rounds without improvement.")}
+
+<p>XGBoost also uses the second derivative of the loss as well as the first when
+choosing splits and leaf weights, which makes each step better informed, and it
+builds trees from binned feature values, which makes it far faster than plain
+gradient boosting. On this project it fitted thousands of trees in seconds.</p>
+
+<p><b>How it is used here.</b> Once again the task, the features and the rows are
+identical to the Decision Trees, AdaBoost and gradient boosting tabs, so the
+effect of the regularised objective and early stopping can be read directly from
+the comparison. The tab ends with a single table comparing every supervised model
+on the site on the same test complaints.</p>
+
+<h2>Data Prep</h2>
+
+<p>XGBoost is supervised and needs <b>labelled data</b>; the label is the crash
+field on the complaint form, as on every other supervised tab. The data are the
+same 80,615 complaints joined to their rated vehicles.</p>
+
+<p><b>From categories to numbers.</b> XGBoost accepts only numeric input. Two of
+the eleven columns are text: the body segment and the component the complaint
+concerns. Both were <b>one-hot encoded</b>: each category becomes its own column
+holding 1 if the complaint belongs to it and 0 otherwise, so a Sedan complaint
+about brakes gets a 1 in <code>seg_Sedan</code> and in
+<code>cmp_SERVICE BRAKES</code> and zeros in every other segment and component
+column. The 41 components were reduced to the twelve most common plus
+<code>cmp_OTHER</code> first, so the encoding adds 20 columns rather than 48.
+Together with the nine numeric columns this gives <b>29 numeric features</b>.
+The two images below show the step.</p>
+
+{figure("xgb_sample_before.png",
+        "BEFORE encoding: two columns are text",
+        "The segment and component columns hold words. XGBoost cannot use them in "
+        "this form.")}
+
+{figure("xgb_sample_encoded.png",
+        "AFTER encoding: each category is its own 0/1 column",
+        "Every value is now a number. A complaint has a single 1 among the segment "
+        "columns and a single 1 among the component columns.")}
+
+<p><b>Train, validation and test.</b> The split is the shared <b>75/25 stratified
+split</b>, imported from the AdaBoost script: 60,461 training and 20,154 testing
+complaints, verified disjoint, so that no test complaint can influence the model
+in any way. A <b>validation set</b> of 12,093 complaints was carved out of the
+training set. It serves two purposes here, both of which would be illegitimate on
+the test set: it tells early stopping when to stop adding trees, and it decides
+which settings and decision cut-off are best.</p>
+
+{figure("xgb_sample_train.png",
+        "The XGBoost training set",
+        "60,461 complaints, 12,093 of which form the early-stopping and tuning "
+        "validation set. The final model was refitted on all 60,461.")}
+
+{figure("xgb_sample_test.png",
+        "The XGBoost testing set",
+        "20,154 complaints, never used for fitting, tuning, early stopping or the "
+        "choice of cut-off. They are the same rows every other attribute-based model "
+        "was tested on.")}
+
+<div class="callout">
+  <p><b>Data and code.</b>
+  Raw data: <a href="{BLOB}/data/raw">data/raw/</a> &middot; cleaned source tables:
+  <a href="{RAW_GH}/data/clean/complaints_clean.csv.gz">complaints_clean.csv.gz</a>,
+  <a href="{RAW_GH}/data/clean/vehicle_model_year.csv">vehicle_model_year.csv</a></p>
+  <p>Labelled data before encoding:
+  <a href="{RAW_GH}/data/clean/ada_labeled_before_encoding.csv">ada_labeled_before_encoding.csv</a> &middot;
+  after encoding: <a href="{RAW_GH}/data/clean/ada_labeled_encoded.csv">ada_labeled_encoded.csv</a> &middot;
+  training sample: <a href="{RAW_GH}/data/clean/xgb_train_sample.csv">xgb_train_sample.csv</a> &middot;
+  testing sample: <a href="{RAW_GH}/data/clean/xgb_test_sample.csv">xgb_test_sample.csv</a></p>
+  <p>Tuning grid: <a href="{RAW_GH}/data/clean/xgb_tuning_grid.csv">xgb_tuning_grid.csv</a> &middot;
+  round-by-round validation curves: <a href="{RAW_GH}/data/clean/xgb_validation_curves.csv">xgb_validation_curves.csv</a> &middot;
+  chosen settings: <a href="{RAW_GH}/data/clean/xgb_chosen_settings.csv">xgb_chosen_settings.csv</a> &middot;
+  feature importance: <a href="{RAW_GH}/data/clean/xgb_feature_importance.csv">xgb_feature_importance.csv</a> &middot;
+  test metrics: <a href="{RAW_GH}/data/clean/xgb_results.csv">xgb_results.csv</a></p>
+  <p>All-model comparison: <a href="{RAW_GH}/data/clean/model_comparison.csv">model_comparison.csv</a> &middot;
+  common test complaint IDs: <a href="{RAW_GH}/data/clean/model_comparison_common_ids.csv">model_comparison_common_ids.csv</a></p>
+  <p>Code: <a href="{BLOB}/code/xgboost_analysis.py">xgboost_analysis.py</a> &middot;
+  <a href="{BLOB}/code/model_comparison.py">model_comparison.py</a> &middot;
+  <a href="{BLOB}/notebooks/xgboost.ipynb">xgboost.ipynb</a></p>
+</div>
+
+<h2>Code</h2>
+
+<p>The analysis is Python, in
+<a href="{BLOB}/code/xgboost_analysis.py">xgboost_analysis.py</a>, using the
+<code>xgboost</code> package's <code>XGBClassifier</code> with the fast
+histogram tree method. Each candidate is fitted with up to 3,000 trees at a
+learning rate of 0.05, passing the validation set as <code>eval_set</code> with
+<code>early_stopping_rounds=100</code>, so training stops after 100 rounds
+without improvement in validation log loss and <code>best_iteration</code>
+records where the best score occurred. The final model is refitted on the full
+training set with exactly that many trees. The comparison across every model on
+the site is produced by
+<a href="{BLOB}/code/model_comparison.py">model_comparison.py</a>, which refits
+each model with the settings fixed on its own tab and confirms that it reproduces
+its published result before scoring it on the common test set.</p>
+
+<h2>Results</h2>
+
+<h3>Early stopping and tuning on the validation set</h3>
+
+<p>Two settings were tuned: the <b>maximum tree depth</b> (2, 4, 6, 8) and
+<b>&lambda;</b>, the L2 penalty on leaf weights (1, 10, 100). For every one of the
+twelve combinations, <b>early stopping on the validation set</b> chose the number
+of trees, and the combination with the lowest validation log loss at its best
+round was kept.</p>
+
+{figure("xgb_fig_tuning_grid.png",
+        "Validation performance across both tuned settings",
+        "Validation accuracy varies by only a tenth of a percentage point, so it "
+        "cannot separate the options, while average precision peaks clearly at depth "
+        "6 with &lambda; = 10. The right-hand panel shows the penalty at work: a "
+        "larger &lambda; shrinks each tree's contribution, so early stopping lets "
+        "more trees be built before the validation score stops improving.")}
+
+<p>The chosen settings were <b>depth 6 and &lambda; = 10, with early stopping
+keeping 242 trees</b>. That combination had the lowest validation log loss of all,
+0.1413, the best validation average precision, 0.393, and a validation accuracy of
+95.79%. Both settings mattered. Shallow trees of depth 2 needed between 779 and
+2,361 trees and still finished behind, and depth 8 never matched depth 6 at any
+&lambda;. At depths 4 and 6 the moderate penalty beat both a weak one and a strong
+one, which is the regularised objective doing what it is designed to do: letting
+deeper trees be used without letting any single leaf make an extreme
+correction.</p>
+
+{figure("xgb_fig_validation_curves.png",
+        "Validation accuracy and log loss as trees are added",
+        "Accuracy at the default cut-off climbs quickly and then wanders within a "
+        "narrow band, while log loss falls smoothly to a minimum. Each log-loss line "
+        "ends where early stopping halted it, 100 rounds after its best score.")}
+
+<p>As with the other boosted models, the default cut-off of 0.5 flags too few
+complaints on a class this rare, giving a validation F1 of 0.319. The cut-off was
+chosen on the validation set as the value that maximises F1 on the Crash class:
+a predicted probability above <b>0.228</b>, which raised validation F1 to 0.413.</p>
+
+<h3>The held-out test</h3>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model, same 20,154 test complaints</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>XGBoost: 242 trees, depth 6, &lambda; = 10, tuned cut-off</b></td><td>95.05%</td><td>0.467</td><td><b>0.343</b></td><td><b>0.395</b></td></tr>
+    <tr><td>XGBoost at the default cut-off of 0.5</td><td><b>95.87%</b></td><td><b>0.727</b></td><td>0.199</td><td>0.312</td></tr>
+    <tr><td>Majority-class baseline</td><td>95.28%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+{figure("xgb_fig_confusion.png",
+        "Confusion matrix, XGBoost",
+        "Of 951 crash complaints in the test set, 326 are found and 625 are missed, "
+        "while 372 of the 19,203 non-crash complaints are wrongly flagged. It finds "
+        "slightly more crashes than gradient boosting at the cost of a few more false "
+        "alarms.")}
+
+<p>On the full test set XGBoost reaches an F1 of 0.395 and the best ranking of
+any attribute-based model, with a test average precision of 0.383. At the default
+cut-off it is also the most accurate attribute-based model on the site, at
+95.87%, and one of only two attribute-based models to beat the 95.28%
+majority-class baseline, alongside gradient boosting at its own default cut-off, but it
+achieves that by flagging very few complaints, which is why the tuned cut-off is
+the version carried forward.</p>
+
+{figure("xgb_fig_importance.png",
+        "XGBoost feature importance",
+        "Each bar is the share of the total loss reduction achieved by splits on that "
+        "feature. Whether the complaint concerns airbags accounts for 57% on its own, "
+        "followed by speed control, brakes and engine; the overall crash-test rating "
+        "does not appear in the top twelve.")}
+
+<h3>Every supervised model on one test set</h3>
+
+<p>The site has seven crash classifiers in two families. Three read the owner's
+<b>narrative text</b> (Naive Bayes in two forms, and logistic regression), each
+tested on 20,821 complaints. Four read the <b>vehicle and report
+attributes</b> (the decision tree, AdaBoost, gradient boosting and XGBoost), each
+tested on 20,154. To compare them all on literally the same complaints, the
+comparison uses the <b>5,045 complaints that appear in both test sets</b>. No model
+was trained on any of them, so this is a genuine held-out set for every model.
+Each model was refitted with the settings already fixed on its own tab, nothing
+was re-tuned, and each one reproduced its published result on its own test set
+before being scored here. The common set contains 291 crashes, 5.77%. Linear
+regression is not included because it predicts a vehicle's crash rate rather than
+whether a single complaint involved a crash.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>Reads</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Logistic regression (Part 4)</b></td><td>narrative</td><td><b>97.58%</b></td><td><b>0.863</b></td><td>0.691</td><td><b>0.767</b></td></tr>
+    <tr><td>Bernoulli Naive Bayes (Part 3)</td><td>narrative</td><td>95.28%</td><td>0.564</td><td>0.804</td><td>0.663</td></tr>
+    <tr><td>Multinomial Naive Bayes (Part 3)</td><td>narrative</td><td>94.49%</td><td>0.514</td><td><b>0.818</b></td><td>0.631</td></tr>
+    <tr><td>XGBoost (Part 5)</td><td>attributes</td><td>94.33%</td><td>0.514</td><td>0.326</td><td>0.399</td></tr>
+    <tr><td>Gradient boosting (Part 5)</td><td>attributes</td><td>94.33%</td><td>0.514</td><td>0.323</td><td>0.397</td></tr>
+    <tr><td>AdaBoost (Part 4)</td><td>attributes</td><td>94.07%</td><td>0.476</td><td>0.275</td><td>0.349</td></tr>
+    <tr><td>Decision tree (Part 3)</td><td>attributes</td><td>87.29%</td><td>0.223</td><td>0.485</td><td>0.306</td></tr>
+    <tr><td>Majority-class baseline</td><td>&mdash;</td><td>94.23%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+{figure("cmp_fig_all_models.png",
+        "Every supervised model scored on the same 5,045 test complaints",
+        "The three models that read the narrative occupy the top three places, and "
+        "the four that read only vehicle attributes the bottom four. Within each "
+        "family the more flexible methods do better, but no attribute-based model "
+        "comes close to any text-based one.")}
+
+<p><b>Logistic regression did best, and by a wide margin.</b> Its F1 of 0.767 is
+0.104 ahead of the next model, Bernoulli Naive Bayes at 0.663, and nearly double
+the best attribute-based model, XGBoost at 0.399, a difference of 0.368. It is
+also the only model whose accuracy clearly beats the 94.23% achieved by always
+answering "no crash", at 97.58%, and when it flags a complaint as a crash it is
+right 86% of the time. Naive Bayes finds slightly more crashes, 80&ndash;82% against
+69%, but raises far more false alarms to do it.</p>
+
+<p>Among the attribute-based models, <b>XGBoost and gradient boosting are
+effectively tied</b>: 0.399 against 0.397 here, while on their own full test set
+the order is reversed, 0.397 for gradient boosting against 0.395. A difference of
+two or three thousandths is well inside the variation from one sample of
+complaints to another, so the honest reading is that both boosted-tree methods
+extract about the same amount from the attributes, roughly 14% more than AdaBoost
+and 30% more than a single tree. The decisive difference on this site is not
+between algorithms but between what the models are allowed to read.</p>
+
+<h2>Conclusions</h2>
+
+<p>XGBoost confirmed what the gradient boosting tab found and settled where the
+limit lies. Adding a penalty for complicated trees and stopping as soon as a
+validation set stopped improving produced the best-ranked attribute-based model on
+the site, but its crash-finding performance ended up level with gradient boosting
+rather than above it. Two very different ways of building and controlling the
+trees arrived at the same place, which suggests that place is close to the most
+that a vehicle's make, rating, age, equipment and failing part can reveal about
+whether a particular incident ended in a crash.</p>
+
+<p>The importance chart makes that limit concrete. More than half of everything
+XGBoost learned came from a single fact: whether the complaint concerned the
+airbags. Speed control and brakes added a little more, and everything else,
+including the official crash-test rating, contributed almost nothing. Whether
+something ended in a collision depends on which part failed, not on how the
+vehicle scored in a laboratory.</p>
+
+<p>The comparison across every model puts that in perspective. The three models
+that read what owners wrote all beat the four that know only about the vehicle,
+and the best of them, a method simple enough to explain in a paragraph, picks out
+seven crash reports in ten and is right more than eight times in ten when it raises
+an alarm. For anyone trying to find the dangerous incidents in a large pile of
+safety reports, the clear conclusion is to read the reports; the vehicle's
+specifications, however elaborately analysed, are a poor substitute for the
+testimony of the person who was there.</p>
+"""
+
+CONCLUSIONS = f"""<h2>Conclusions</h2>
+
+<p class="lede">The star rating on a new car's window sticker and the experience
+of owning that car turn out to be two largely separate things. A vehicle can earn
+top marks in the laboratory and still gather a long record of dangerous faults on
+the road, and nothing about the stars warns a buyer in advance.</p>
+
+<p>This project began with a simple question: does a strong crash-test score
+predict a safe and trouble-free life on the road? After examining tens of
+thousands of owners' safety reports alongside the official ratings for the same
+vehicles, the answer is no. The ratings are not wrong. They measure, carefully and
+consistently, how well a car protects its occupants during one kind of violent
+collision. What they cannot measure is everything else that happens during the
+years of ordinary driving that come before and after such a moment. Faulty
+airbags, brakes that fade, cars that accelerate unexpectedly and electrical
+systems that fail all sit outside the test. Those everyday failures turned out to
+bear almost no relationship to the number of stars a vehicle earned. Two vehicles
+with identical ratings could have very different records once they reached
+owners' driveways. The safety story of a car is therefore told in two places, and
+only one of them is printed on the sticker. A buyer who reads only the sticker is
+reading half of that story.</p>
+
+<p>Part of the problem is that the stars barely separate one car from another
+any more. Almost every vehicle studied scored four and a half or five stars, so
+the rating that buyers rely on mostly confirms that a car meets a high modern
+standard rather than telling them which car is safer to own. That is a real
+achievement, the result of decades of pressure that have made cars far better at
+protecting people in collisions. It also means the number has stopped carrying
+much information when two models are compared side by side. A buyer choosing
+between two five-star cars learns nothing from the stars about which one is more
+likely to develop a dangerous fault. The ratings also turned out to point in
+inconsistent directions: vehicles that did better on one part of the test did not
+consistently do better in real use, and other parts of the test pointed the
+opposite way. Across the vehicles studied, a car's stars said almost nothing about
+how often its owners later reported trouble, or how serious that trouble was. None
+of this makes the rating useless. A higher score is a genuine reassurance about one
+kind of crash, but it is not a promise about the years of driving around it. The
+rating simply answers a narrower question than most people assume.</p>
+
+{figure("concl_stars.png", "Almost every car gets top marks",
+        "Nearly every vehicle studied holds four and a half stars or more, so the "
+        "rating gives buyers very little to choose between. It confirms that a car "
+        "meets a high standard rather than showing which car is safer to own.")}
+
+<p>What does separate a dangerous problem from an inconvenient one is which part
+of the car fails. Airbag problems stood out far above everything else, with
+almost two in five such reports describing a crash, followed by problems with
+speed control and unintended acceleration and then with brakes. The parts that
+draw the most reports overall, such as electrical systems and engines, were much
+less likely to be involved in a crash. In other words, the faults people complain
+about most are not the ones that hurt people most, and the sheer number of
+reports about a car can mislead as easily as it informs. A model with a long list
+of complaints may simply have many annoying but harmless faults, while a model
+with a short list may hide a small number of serious ones. The kind of vehicle
+matters too, though less than the kind of fault. Reports about electric vehicles and
+hybrids more often describe a crash but less often a fire, the opposite of what many
+people expect, while trucks and luxury vehicles draw the highest share of fire
+reports. Problems also tend to appear early, with two in five arriving before a
+vehicle is three years old. That timing matters because it means the warning signs
+about a particular model are often visible well before most of its owners would
+think to look. In short, how many people complain about a car matters far less than
+what they are complaining about.</p>
+
+{figure("concl_parts.png", "Some kinds of fault are far more dangerous than others",
+        "Reports about airbags describe a crash far more often than reports about any "
+        "other part of the car. Problems with acceleration and braking come next, "
+        "well ahead of the electrical and engine faults that people report most.")}
+
+{figure("concl_when.png", "Problems tend to show up early",
+        "Reported problems are most common in a vehicle's first two years and become "
+        "steadily rarer after that. A model's weak points are therefore often visible "
+        "in owners' reports long before the car reaches the used market.")}
+
+<p>The single most revealing source of information turned out to be the words
+owners use when they describe what happened. People who have been in a crash
+write about poles, guardrails, ditches and deer, and about the moment the brakes
+or the steering stopped responding; people describing a fault write about leaks,
+noises and warning lights. Those differences are so consistent that reading the
+reports in bulk can pick out most of the crash reports correctly while raising
+very few false alarms. Knowing only the car itself &mdash; its make, its rating,
+its age, its equipment and the part involved &mdash; did far worse, even when every
+available detail was used and the most careful approach was taken. The lesson is
+that what happened in a particular incident is recorded clearly in the testimony
+of the person it happened to, and only faintly in the description of the vehicle
+it happened in. The record is also surprisingly current: nearly half of all reports
+arrive within a week of the incident. Reports of deaths are the exception, typically
+arriving weeks later, often filed by someone other than the driver. Taken together,
+hundreds of thousands of these accounts form a detailed early-warning record of how
+cars actually behave. That testimony currently arrives as written prose and is read
+one report at a time, but it does not have to be. Read together and in bulk, it
+could show where to look while a dangerous pattern is still small.</p>
+
+{figure("concl_words_vs_specs.png", "The owner's own words tell the story best",
+        "Reading what owners wrote picks out far more of the crash reports, and far "
+        "more of what it flags really are crashes, than knowing only the car and its "
+        "specifications. The difference shows where the useful safety information "
+        "actually lives.")}
+
+<p>These findings point to practical steps for three groups of people. Car buyers,
+especially buyers of used cars, should treat the star rating as a starting point
+rather than a verdict, and should spend a few minutes looking up the owner reports
+and any open recalls for the exact model and year they are considering, both of
+which are public and free. Owners should report problems when they happen,
+because every report adds to the early warning that protects other owners, and
+they should act on recall notices rather than setting them aside. Regulators
+already collect everything needed to show buyers a fuller picture, and could place
+a simple summary of a model's owner reports next to its stars, so the record that
+grows over a car's life is seen alongside the score that never changes. Reading
+the reports in bulk, rather than one at a time, could also help decide which of
+them deserve a closer look first. Buyers of used cars have the most to gain,
+because once a car is a few years old its owners' record says far more about it
+than its original rating does. Sellers are not required to mention that record, so
+for now the responsibility falls on the buyer to look it up. Each of these steps
+uses information that already exists and is already free to read. None of them
+requires a new test, only a willingness to read the second record alongside the
+first. Small changes of this kind would let the people who carry the risk see the
+evidence that already exists about it.</p>
+
+<p>The work also has clear limits that are worth stating plainly. Owner reports
+are voluntary, so they reflect what people noticed and chose to report rather
+than everything that went wrong, and some kinds of owner are more likely to report
+than others. The patterns found here are associations, which means they show what
+tends to happen together rather than proving that one thing causes another. The
+study covered thirty-nine popular models over nine model years, a broad slice of
+the market but not all of it, and rarer vehicles may behave differently. Popular
+models naturally attract more reports simply because more of them are on the road,
+which is why the work compared shares of reports, such as the share describing a
+crash, rather than simple totals. One of the original questions, how much warning
+owner reports give before a recall, could not be answered and remains a promising
+direction for the future. Despite those limits, the central conclusion is
+consistent across every way the evidence was examined. A car's safety is not
+captured by a single number, and the most useful information about real-world
+harm is not the score printed before a car is sold but the testimony its owners
+write afterwards. Both records have real value, and neither should be read alone.
+The clearest picture of how safe a car is comes from putting the two side by
+side.</p>
+"""
 
 ABOUT = f"""<h2>About Me</h2>
 
@@ -2401,10 +3189,14 @@ PAGES = {
                       "AdaBoost with decision stumps predicting crashes from vehicle "
                       "attributes, tuned on validation data and compared with the "
                       "Part 3 decision tree.", ADA_TAB),
-    "gradientboosting.html": ("GradientBoosting", "Gradient boosting.",
-                              empty_tab("Gradient Boosting")),
-    "xgboost.html": ("XGBoost", "XGBoost.", empty_tab("XGBoost")),
-    "conclusions.html": ("Conclusions", "What the project found.", CONCLUSIONS),
+    "gradientboosting.html": ("GradientBoosting",
+                              "Gradient boosting predicting crashes from vehicle attributes, "
+                              "tuned on validation data and compared with AdaBoost.", GB_TAB),
+    "xgboost.html": ("XGBoost",
+                     "XGBoost with a regularised objective and early stopping, and one table "
+                     "comparing every supervised model on the same test set.", XGB_TAB),
+    "conclusions.html": ("Conclusions", "What the project found, in plain language.",
+                         CONCLUSIONS),
     "about.html": ("About Me", "About the author of this project.", ABOUT),
 }
 

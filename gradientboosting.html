@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GradientBoosting | Vehicle Safety Project</title>
-<meta name="description" content="Gradient boosting.">
+<meta name="description" content="Gradient boosting predicting crashes from vehicle attributes, tuned on validation data and compared with AdaBoost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -36,9 +36,263 @@
 </nav>
 <main>
 <h2>Gradient Boosting</h2>
-<div class="placeholder">
-  <p>This section has not been added yet.</p>
+
+<p class="lede">AdaBoost improved on a single tree by reweighting the complaints
+each stump got wrong. Gradient boosting takes the same idea further: every new
+tree is aimed directly at the errors that remain, and the whole model is a
+running total of small corrections.</p>
+
+<h2>Overview</h2>
+
+<p>Gradient boosting builds its model as a <b>running sum of small trees</b>. It
+starts from a single constant guess, for a classifier the overall log-odds of a
+crash, and then adds trees one at a time:
+<i>F</i><sub>m</sub>(<i>x</i>) = <i>F</i><sub>m&minus;1</sub>(<i>x</i>) +
+&nu; &middot; <i>h</i><sub>m</sub>(<i>x</i>), where <i>h</i><sub>m</sub> is the new
+tree and &nu; is the learning rate. Each tree is shallow, usually a few levels
+deep, so on its own it captures only a coarse pattern. The strength comes from
+the accumulation: hundreds of coarse corrections, each one built after looking at
+everything the previous ones still get wrong.</p>
+
+<figure>
+  <img src="figures/gb_concept_running_sum.png" alt="A model built as a running sum of small trees">
+  <figcaption><b>A model built as a running sum of small trees.</b> After one tree the fit is a crude step; after three it has the rough shape; by sixty it follows the data closely. Every panel is the previous one plus a small tree, scaled down by the learning rate.</figcaption>
+</figure>
+
+<p><b>Why each tree is fitted to the negative gradient.</b> What a new tree
+should predict is decided by the loss function, the measure of how wrong the
+current model is. Gradient boosting computes, for every training row, the
+gradient of that loss with respect to the current prediction, which says which
+way and how strongly the prediction should move to reduce the loss. The new tree
+is fitted to the <b>negative gradient</b>, so adding it moves every prediction a
+step downhill. For squared-error loss, &frac12;(<i>y</i> &minus;
+<i>F</i>)<sup>2</sup>, the negative gradient is exactly <i>y</i> &minus;
+<i>F</i>: the <b>ordinary residuals</b>, which is why gradient boosting is often
+described as fitting trees to residuals. For the yes-or-no crash label used here
+the loss is log loss, and its negative gradient is the label minus the predicted
+probability, a residual on the probability scale. The same machinery works for
+any loss that can be differentiated, which is where the "gradient" in the name
+comes from.</p>
+
+<figure>
+  <img src="figures/gb_concept_residuals.png" alt="One boosting step: residuals are the negative gradient">
+  <figcaption><b>One boosting step: residuals are the negative gradient.</b> The current model misses each point by a residual, and for squared-error loss those residuals are exactly the negative gradient. The next small tree is fitted to the residuals and added, so the errors it captures are removed from the model.</figcaption>
+</figure>
+
+<p><b>The learning rate and overfitting.</b> The learning rate &nu; scales every
+tree before it is added. A small rate means each tree corrects only part of the
+remaining error, so more trees are needed, but the model approaches the data
+gradually and usually generalises better. A large rate learns quickly and
+overshoots sooner. Either way, adding trees never stops improving the fit to the
+<i>training</i> data, because each tree is built to reduce the training loss,
+so eventually the trees start fitting noise: individual quirks of the training
+complaints that do not repeat in new ones. Error on held-out data then stops
+falling and starts to rise. That is why the number of trees is a setting to be
+chosen on validation data, never simply made as large as possible, and why the
+learning rate and the number of trees must be tuned together.</p>
+
+<figure>
+  <img src="figures/gb_concept_learning_rate.png" alt="Training and held-out error as trees are added">
+  <figcaption><b>Training and held-out error as trees are added.</b> Training error keeps falling for both learning rates. Error on new data falls slowly at the small rate, reaching its lowest point after about seventy trees before creeping up again, while at the large rate it bottoms out within a few trees and then climbs sharply as the extra trees fit noise.</figcaption>
+</figure>
+
+<p><b>How it is used here.</b> The task, the 29 features and the
+train/validation/test rows are identical to the AdaBoost and Decision Trees tabs:
+predict whether a complaint involved a crash from the vehicle and report
+attributes, without reading the narrative. That makes the comparison with
+AdaBoost exact, and the difference between them a direct measure of what
+gradient-based boosting with deeper trees adds over reweighted stumps.</p>
+
+<h2>Data Prep</h2>
+
+<p>Gradient boosting is supervised, so it needs <b>labelled data</b>: the label
+is the crash field on the federal complaint form, recorded fact rather than
+interpretation. The data are the 80,615 complaints that could be joined to a
+rated vehicle.</p>
+
+<p><b>Columns used.</b> Nine numeric columns describe the vehicle and the report:
+vehicle age at the incident, days taken to report it, model year, overall
+crash-test rating, rollover probability, whether forward-collision warning and
+lane-departure warning are standard, the vehicle's recall count, and the length
+of the narrative in words. Two columns are categorical: the body segment and the
+component the complaint concerns. scikit-learn's gradient boosting accepts only
+numbers, so both were <b>one-hot encoded</b>, each category becoming its own 0/1
+column, with the long tail of rare components grouped as
+<code>cmp_OTHER</code>. That gives 29 numeric features. The narrative text itself
+is not used.</p>
+
+<figure>
+  <img src="figures/gb_sample_before.png" alt="BEFORE encoding: the labelled data with two text columns">
+  <figcaption><b>BEFORE encoding: the labelled data with two text columns.</b> Segment and component are still words, which the model cannot split on. Every other column is already numeric, and the label sits in the last column.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/gb_sample_encoded.png" alt="AFTER one-hot encoding: every category is a 0/1 column">
+  <figcaption><b>AFTER one-hot encoding: every category is a 0/1 column.</b> Each complaint has a 1 in exactly one segment column and one component column. A subset of the 29 columns is shown.</figcaption>
+</figure>
+
+<p><b>Train, validation and test.</b> The split is the same <b>75/25 stratified
+split with the same seed</b> used on the Decision Trees and AdaBoost tabs, giving
+60,461 training and 20,154 testing complaints with the same 4.72% crash rate;
+it is produced by the same code, imported rather than copied. The two sets are
+disjoint, which the code checks, because gradient boosting can drive its
+training error almost arbitrarily low and would look excellent on rows it had
+already seen. A further 20% of the training set, 12,093 complaints, was held out
+as a <b>validation set</b> for choosing settings, so every choice below was made
+without touching the test set.</p>
+
+<figure>
+  <img src="figures/gb_sample_train.png" alt="The gradient boosting training set">
+  <figcaption><b>The gradient boosting training set.</b> 60,461 complaints, of which 12,093 were held out for validation while settings were chosen. The final model was refitted on all of them.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/gb_sample_test.png" alt="The gradient boosting testing set">
+  <figcaption><b>The gradient boosting testing set.</b> 20,154 complaints, identical to the AdaBoost and Part 3 tree test sets. None of them played any part in fitting or tuning.</figcaption>
+</figure>
+
+<div class="callout">
+  <p><b>Data and code.</b>
+  Raw data: <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/data/raw">data/raw/</a> &middot; cleaned source tables:
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/complaints_clean.csv.gz">complaints_clean.csv.gz</a>,
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/vehicle_model_year.csv">vehicle_model_year.csv</a></p>
+  <p>Labelled data before encoding:
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/ada_labeled_before_encoding.csv">ada_labeled_before_encoding.csv</a> &middot;
+  after encoding: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/ada_labeled_encoded.csv">ada_labeled_encoded.csv</a> &middot;
+  training sample: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_train_sample.csv">gb_train_sample.csv</a> &middot;
+  testing sample: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_test_sample.csv">gb_test_sample.csv</a></p>
+  <p>Validation curves: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_validation_curves.csv">gb_validation_curves.csv</a> &middot;
+  chosen settings: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_chosen_settings.csv">gb_chosen_settings.csv</a> &middot;
+  feature importance: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_feature_importance.csv">gb_feature_importance.csv</a> &middot;
+  test metrics: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/gb_results.csv">gb_results.csv</a></p>
+  <p>Code: <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/gradient_boosting_analysis.py">gradient_boosting_analysis.py</a>
+  (data preparation shared with <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/adaboost_analysis.py">adaboost_analysis.py</a>)
+  &middot; <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/notebooks/gradient_boosting.ipynb">gradient_boosting.ipynb</a></p>
 </div>
+
+<h2>Code</h2>
+
+<p>The analysis is Python, in
+<a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/gradient_boosting_analysis.py">gradient_boosting_analysis.py</a>,
+using scikit-learn's <code>GradientBoostingClassifier</code>, which fits
+regression trees to the negative gradient of log loss. The data preparation,
+split and validation slice are imported from the AdaBoost script so the two
+models cannot drift apart. Each combination of settings is fitted once with 600
+trees, and <code>staged_predict_proba</code> returns the validation predictions
+after every single tree, so the full "error as trees are added" curve comes from
+one fit. Validation loss is measured with <code>log_loss</code>.</p>
+
+<h2>Results</h2>
+
+<h3>Tuning on the validation set</h3>
+
+<p>Two settings were tuned: the <b>learning rate</b> (0.03, 0.1, 0.3) and the
+<b>depth of each tree</b> (2, 3, 5, 7), with up to 600 trees for every
+combination. The selection measure was validation <b>log loss</b>, the loss that
+gradient boosting itself minimises, which rewards well-calibrated probabilities
+and shows overfitting directly as a rise in the curve. The number of trees was
+read off as the point where each curve reaches its minimum.</p>
+
+<figure>
+  <img src="figures/gb_fig_validation_curves.png" alt="Validation error as trees are added, for every learning rate and depth">
+  <figcaption><b>Validation error as trees are added, for every learning rate and depth.</b> At learning rate 0.03 every curve is still flat or falling at 600 trees, while at 0.3 the deeper trees reach their best within about a dozen trees and then deteriorate rapidly. The lowest validation loss of all, 0.14295, came from learning rate 0.1 with depth-5 trees after 95 trees.</figcaption>
+</figure>
+
+<p>The chosen settings were <b>learning rate 0.1, depth 5, 95 trees</b>. The
+neighbouring options tell the same story from both sides. A smaller learning rate
+with the same depth needed 337 trees to come within 0.0002 of the same loss, while
+deeper trees or a larger rate overshot quickly: at learning rate 0.3 with depth 7
+the best validation loss came after only 11 trees and had nearly doubled, from
+0.156 to 0.291, by 600.</p>
+
+<figure>
+  <img src="figures/gb_fig_overfitting.png" alt="Training and validation loss: what overfitting looks like">
+  <figcaption><b>Training and validation loss: what overfitting looks like.</b> With the chosen settings, training loss keeps falling for all 600 trees while validation loss bottoms out at 95 and then drifts upward. With the most aggressive settings the gap opens almost at once: training loss falls close to zero while validation loss climbs steeply, which is the model memorising the training complaints.</figcaption>
+</figure>
+
+<p>As with AdaBoost, the default cut-off of 0.5 turned out to be poorly suited to
+a class this rare: very few complaints ever reach a 50% predicted chance of a
+crash, so at 0.5 the model flags too few and validation F1 is only 0.310. The
+<b>cut-off was therefore chosen on the same validation set</b> as the value that
+maximises F1 on the Crash class.</p>
+
+<figure>
+  <img src="figures/gb_fig_threshold.png" alt="Choosing the decision cut-off on validation data">
+  <figcaption><b>Choosing the decision cut-off on validation data.</b> Lowering the cut-off below 0.5 trades some precision for much more recall. F1 peaks at 0.418 when a complaint is flagged as a crash once its predicted probability exceeds 0.260.</figcaption>
+</figure>
+
+<h3>The held-out test, against AdaBoost</h3>
+
+<p>With every setting fixed, the model was refitted on all 60,461 training
+complaints and scored once on the 20,154 test complaints &mdash; exactly the rows
+AdaBoost and the Part 3 tree were tested on.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model, same 20,154 test complaints</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Gradient boosting: 95 trees, depth 5, learning rate 0.1</b></td><td>95.27%</td><td>0.498</td><td><b>0.330</b></td><td><b>0.397</b></td></tr>
+    <tr><td>AdaBoost: 126 stumps, learning rate 1.0 (Part 4)</td><td>94.81%</td><td>0.428</td><td>0.294</td><td>0.349</td></tr>
+    <tr><td>Decision tree, Gini, depth 3 (Part 3)</td><td>88.22%</td><td>0.199</td><td>0.495</td><td>0.284</td></tr>
+    <tr><td>Gradient boosting at the default cut-off of 0.5</td><td><b>95.78%</b></td><td><b>0.683</b></td><td>0.197</td><td>0.305</td></tr>
+    <tr><td>Majority-class baseline</td><td>95.28%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/gb_fig_confusion.png" alt="Confusion matrix, gradient boosting">
+  <figcaption><b>Confusion matrix, gradient boosting.</b> Of 951 crash complaints in the test set, 314 are found and 637 are missed, while 317 of the 19,203 non-crash complaints are wrongly flagged. Almost exactly half of everything the model flags is a genuine crash.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/gb_fig_vs_adaboost.png" alt="Gradient boosting against AdaBoost and the Part 3 tree">
+  <figcaption><b>Gradient boosting against AdaBoost and the Part 3 tree.</b> Gradient boosting beats AdaBoost on every measure: accuracy, precision, recall and F1. The Part 3 tree still finds more crashes, but at the cost of four false alarms for every crash it catches.</figcaption>
+</figure>
+
+<p><b>Gradient boosting beats AdaBoost on every measure.</b> F1 on the crash
+class rises from 0.349 to 0.397, a gain of 0.048 or about 14%; precision rises
+from 0.428 to 0.498 and recall from 0.294 to 0.330, so it finds more crashes
+<i>and</i> raises fewer false alarms, flagging 631 complaints against AdaBoost's
+654. Accuracy rises from 94.81% to 95.27%, level with the baseline. The ranking
+quality behind those numbers improved more clearly still: test average precision
+is 0.375, against 0.318 for AdaBoost. Two differences explain the gain. Each
+gradient-boosting tree has five levels rather than one, so it can represent
+combinations of attributes, such as an older vehicle with a particular component,
+that a stump cannot. And every tree is fitted to precisely how wrong the current
+probabilities are, rather than to a reweighted version of right-or-wrong, which
+lets the model make fine corrections instead of coarse votes. Against the Part 3
+tree the margin is wider: +0.113 in F1 and seven points of accuracy.</p>
+
+<figure>
+  <img src="figures/gb_fig_importance.png" alt="Which attributes the boosted trees relied on">
+  <figcaption><b>Which attributes the boosted trees relied on.</b> The airbag indicator still dominates with 38% of the total, but the deeper trees also make substantial use of reporting delay, vehicle age, narrative length and rollover probability. The overall crash-test rating barely registers.</figcaption>
+</figure>
+
+<h2>Conclusions</h2>
+
+<p>Gradient boosting produced the best result so far from a vehicle's attributes
+alone, and it did so by finding something the stump-based model could not: that
+the attributes matter in combination. The airbag question still carries more
+weight than anything else, but the deeper trees lean far more on how long the
+owner took to report the problem, how old the vehicle was, how much the owner
+wrote and how likely the vehicle is to roll over. Those details mean little one
+at a time; together they sharpen the picture enough to make half of the model's
+alarms genuine crashes.</p>
+
+<p>The overfitting experiments carry a lesson of their own about this kind of
+data. Given enough freedom, the model memorised the training complaints almost
+perfectly while getting steadily worse on new ones, and it took fewer than a
+dozen trees for that to begin with the most aggressive settings. Owner reports
+are noisy, written by different people about different moments, and any
+approach that chases every detail of them will mistake individual quirks for
+patterns. The settings that worked best were the restrained ones.</p>
+
+<p>Even so, the ceiling remains low. The best attribute-based model finds one
+crash in three and is right about half the time it raises an alarm, while the
+crash-test rating, the one safety number every buyer sees, contributes almost
+nothing to it. Whether an incident ended in a collision is still recorded far more
+clearly in what the owner wrote than in anything known about the vehicle.</p>
 </main>
 <footer><div class="wrap">
   <p>Rajeshwar Rengeswaran, CSCI 5612 Machine Learning project.</p>

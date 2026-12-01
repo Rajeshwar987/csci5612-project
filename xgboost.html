@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XGBoost | Vehicle Safety Project</title>
-<meta name="description" content="XGBoost.">
+<meta name="description" content="XGBoost with a regularised objective and early stopping, and one table comparing every supervised model on the same test set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -36,9 +36,301 @@
 </nav>
 <main>
 <h2>XGBoost</h2>
-<div class="placeholder">
-  <p>This section has not been added yet.</p>
+
+<p class="lede">XGBoost is gradient boosting with two additions that matter in
+practice: a penalty that discourages complicated trees, built into the very
+quantity it optimises, and early stopping, which ends training as soon as a
+validation set stops improving.</p>
+
+<h2>Overview</h2>
+
+<p>XGBoost (eXtreme Gradient Boosting) builds the same running sum of trees as
+gradient boosting, each one correcting the errors of the sum so far. What it adds
+starts with the objective it minimises. Plain gradient boosting minimises the
+training loss alone. XGBoost minimises a <b>regularised objective</b>:</p>
+
+<p style="text-align:center"><b>Obj</b> = &Sigma;<sub>i</sub> loss(<i>y</i><sub>i</sub>,
+<i>&#375;</i><sub>i</sub>) + &Sigma;<sub>trees</sub> [ &gamma; <i>T</i> +
+&frac12; &lambda; &Sigma;<sub>j</sub> <i>w</i><sub>j</sub><sup>2</sup> ]</p>
+
+<p>where <i>T</i> is the number of leaves in a tree and <i>w</i><sub>j</sub> is
+the value, or weight, that leaf <i>j</i> adds to the prediction. The two penalty
+terms each target a different way a tree can overfit.</p>
+<ul>
+  <li><b>&gamma;, a penalty on the number of leaves.</b> Every extra leaf costs
+      &gamma;. When the algorithm considers a split, it keeps it only if the
+      reduction in loss exceeds &gamma;, so splits that buy only a trivial
+      improvement are pruned. A larger &gamma; produces smaller, more conservative
+      trees.</li>
+  <li><b>&lambda;, an L2 penalty on large leaf weights.</b> With this penalty the
+      best weight for a leaf works out to <i>w</i>* = &minus;<i>G</i> /
+      (<i>H</i> + &lambda;), where <i>G</i> and <i>H</i> are the summed first and
+      second derivatives of the loss for the rows in that leaf. Raising &lambda;
+      shrinks every leaf's contribution toward zero, which matters most for
+      leaves holding only a few rows, exactly where an extreme weight would be
+      fitting noise.</li>
+</ul>
+
+<figure>
+  <img src="figures/xgb_concept_objective.png" alt="What the two penalties in XGBoost's objective do">
+  <figcaption><b>What the two penalties in XGBoost's objective do.</b> On the left, a larger &lambda; pulls the optimal leaf weight toward zero, so no single leaf can make an extreme correction. On the right, only splits whose loss reduction beats &gamma; are kept; the rest are pruned before the tree grows them.</figcaption>
+</figure>
+
+<p><b>Early stopping.</b> The second addition decides how many trees to build.
+XGBoost scores a held-out validation set after every round, and if the
+validation score has not improved for a set number of rounds, called the
+patience, it stops and keeps the trees up to the best round it saw. This
+replaces guessing the number of trees in advance, and it is a direct guard
+against the overfitting described on the gradient boosting tab: training stops
+at the point where extra trees begin to help the training data and hurt
+everything else. Because early stopping makes its decision on validation data,
+that data must be kept separate from the test set, or the test score would no
+longer be an honest measure.</p>
+
+<figure>
+  <img src="figures/xgb_concept_early_stopping.png" alt="Early stopping on this project's validation set">
+  <figcaption><b>Early stopping on this project's validation set.</b> Training loss keeps falling with every round, but validation loss flattens and stops improving. XGBoost keeps the trees up to the best validation round and stops after a further 100 rounds without improvement.</figcaption>
+</figure>
+
+<p>XGBoost also uses the second derivative of the loss as well as the first when
+choosing splits and leaf weights, which makes each step better informed, and it
+builds trees from binned feature values, which makes it far faster than plain
+gradient boosting. On this project it fitted thousands of trees in seconds.</p>
+
+<p><b>How it is used here.</b> Once again the task, the features and the rows are
+identical to the Decision Trees, AdaBoost and gradient boosting tabs, so the
+effect of the regularised objective and early stopping can be read directly from
+the comparison. The tab ends with a single table comparing every supervised model
+on the site on the same test complaints.</p>
+
+<h2>Data Prep</h2>
+
+<p>XGBoost is supervised and needs <b>labelled data</b>; the label is the crash
+field on the complaint form, as on every other supervised tab. The data are the
+same 80,615 complaints joined to their rated vehicles.</p>
+
+<p><b>From categories to numbers.</b> XGBoost accepts only numeric input. Two of
+the eleven columns are text: the body segment and the component the complaint
+concerns. Both were <b>one-hot encoded</b>: each category becomes its own column
+holding 1 if the complaint belongs to it and 0 otherwise, so a Sedan complaint
+about brakes gets a 1 in <code>seg_Sedan</code> and in
+<code>cmp_SERVICE BRAKES</code> and zeros in every other segment and component
+column. The 41 components were reduced to the twelve most common plus
+<code>cmp_OTHER</code> first, so the encoding adds 20 columns rather than 48.
+Together with the nine numeric columns this gives <b>29 numeric features</b>.
+The two images below show the step.</p>
+
+<figure>
+  <img src="figures/xgb_sample_before.png" alt="BEFORE encoding: two columns are text">
+  <figcaption><b>BEFORE encoding: two columns are text.</b> The segment and component columns hold words. XGBoost cannot use them in this form.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/xgb_sample_encoded.png" alt="AFTER encoding: each category is its own 0/1 column">
+  <figcaption><b>AFTER encoding: each category is its own 0/1 column.</b> Every value is now a number. A complaint has a single 1 among the segment columns and a single 1 among the component columns.</figcaption>
+</figure>
+
+<p><b>Train, validation and test.</b> The split is the shared <b>75/25 stratified
+split</b>, imported from the AdaBoost script: 60,461 training and 20,154 testing
+complaints, verified disjoint, so that no test complaint can influence the model
+in any way. A <b>validation set</b> of 12,093 complaints was carved out of the
+training set. It serves two purposes here, both of which would be illegitimate on
+the test set: it tells early stopping when to stop adding trees, and it decides
+which settings and decision cut-off are best.</p>
+
+<figure>
+  <img src="figures/xgb_sample_train.png" alt="The XGBoost training set">
+  <figcaption><b>The XGBoost training set.</b> 60,461 complaints, 12,093 of which form the early-stopping and tuning validation set. The final model was refitted on all 60,461.</figcaption>
+</figure>
+
+<figure>
+  <img src="figures/xgb_sample_test.png" alt="The XGBoost testing set">
+  <figcaption><b>The XGBoost testing set.</b> 20,154 complaints, never used for fitting, tuning, early stopping or the choice of cut-off. They are the same rows every other attribute-based model was tested on.</figcaption>
+</figure>
+
+<div class="callout">
+  <p><b>Data and code.</b>
+  Raw data: <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/data/raw">data/raw/</a> &middot; cleaned source tables:
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/complaints_clean.csv.gz">complaints_clean.csv.gz</a>,
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/vehicle_model_year.csv">vehicle_model_year.csv</a></p>
+  <p>Labelled data before encoding:
+  <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/ada_labeled_before_encoding.csv">ada_labeled_before_encoding.csv</a> &middot;
+  after encoding: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/ada_labeled_encoded.csv">ada_labeled_encoded.csv</a> &middot;
+  training sample: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_train_sample.csv">xgb_train_sample.csv</a> &middot;
+  testing sample: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_test_sample.csv">xgb_test_sample.csv</a></p>
+  <p>Tuning grid: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_tuning_grid.csv">xgb_tuning_grid.csv</a> &middot;
+  round-by-round validation curves: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_validation_curves.csv">xgb_validation_curves.csv</a> &middot;
+  chosen settings: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_chosen_settings.csv">xgb_chosen_settings.csv</a> &middot;
+  feature importance: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_feature_importance.csv">xgb_feature_importance.csv</a> &middot;
+  test metrics: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/xgb_results.csv">xgb_results.csv</a></p>
+  <p>All-model comparison: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/model_comparison.csv">model_comparison.csv</a> &middot;
+  common test complaint IDs: <a href="https://github.com/Rajeshwar987/csci5612-project/raw/main/data/clean/model_comparison_common_ids.csv">model_comparison_common_ids.csv</a></p>
+  <p>Code: <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/xgboost_analysis.py">xgboost_analysis.py</a> &middot;
+  <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/model_comparison.py">model_comparison.py</a> &middot;
+  <a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/notebooks/xgboost.ipynb">xgboost.ipynb</a></p>
 </div>
+
+<h2>Code</h2>
+
+<p>The analysis is Python, in
+<a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/xgboost_analysis.py">xgboost_analysis.py</a>, using the
+<code>xgboost</code> package's <code>XGBClassifier</code> with the fast
+histogram tree method. Each candidate is fitted with up to 3,000 trees at a
+learning rate of 0.05, passing the validation set as <code>eval_set</code> with
+<code>early_stopping_rounds=100</code>, so training stops after 100 rounds
+without improvement in validation log loss and <code>best_iteration</code>
+records where the best score occurred. The final model is refitted on the full
+training set with exactly that many trees. The comparison across every model on
+the site is produced by
+<a href="https://github.com/Rajeshwar987/csci5612-project/blob/main/code/model_comparison.py">model_comparison.py</a>, which refits
+each model with the settings fixed on its own tab and confirms that it reproduces
+its published result before scoring it on the common test set.</p>
+
+<h2>Results</h2>
+
+<h3>Early stopping and tuning on the validation set</h3>
+
+<p>Two settings were tuned: the <b>maximum tree depth</b> (2, 4, 6, 8) and
+<b>&lambda;</b>, the L2 penalty on leaf weights (1, 10, 100). For every one of the
+twelve combinations, <b>early stopping on the validation set</b> chose the number
+of trees, and the combination with the lowest validation log loss at its best
+round was kept.</p>
+
+<figure>
+  <img src="figures/xgb_fig_tuning_grid.png" alt="Validation performance across both tuned settings">
+  <figcaption><b>Validation performance across both tuned settings.</b> Validation accuracy varies by only a tenth of a percentage point, so it cannot separate the options, while average precision peaks clearly at depth 6 with &lambda; = 10. The right-hand panel shows the penalty at work: a larger &lambda; shrinks each tree's contribution, so early stopping lets more trees be built before the validation score stops improving.</figcaption>
+</figure>
+
+<p>The chosen settings were <b>depth 6 and &lambda; = 10, with early stopping
+keeping 242 trees</b>. That combination had the lowest validation log loss of all,
+0.1413, the best validation average precision, 0.393, and a validation accuracy of
+95.79%. Both settings mattered. Shallow trees of depth 2 needed between 779 and
+2,361 trees and still finished behind, and depth 8 never matched depth 6 at any
+&lambda;. At depths 4 and 6 the moderate penalty beat both a weak one and a strong
+one, which is the regularised objective doing what it is designed to do: letting
+deeper trees be used without letting any single leaf make an extreme
+correction.</p>
+
+<figure>
+  <img src="figures/xgb_fig_validation_curves.png" alt="Validation accuracy and log loss as trees are added">
+  <figcaption><b>Validation accuracy and log loss as trees are added.</b> Accuracy at the default cut-off climbs quickly and then wanders within a narrow band, while log loss falls smoothly to a minimum. Each log-loss line ends where early stopping halted it, 100 rounds after its best score.</figcaption>
+</figure>
+
+<p>As with the other boosted models, the default cut-off of 0.5 flags too few
+complaints on a class this rare, giving a validation F1 of 0.319. The cut-off was
+chosen on the validation set as the value that maximises F1 on the Crash class:
+a predicted probability above <b>0.228</b>, which raised validation F1 to 0.413.</p>
+
+<h3>The held-out test</h3>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model, same 20,154 test complaints</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>XGBoost: 242 trees, depth 6, &lambda; = 10, tuned cut-off</b></td><td>95.05%</td><td>0.467</td><td><b>0.343</b></td><td><b>0.395</b></td></tr>
+    <tr><td>XGBoost at the default cut-off of 0.5</td><td><b>95.87%</b></td><td><b>0.727</b></td><td>0.199</td><td>0.312</td></tr>
+    <tr><td>Majority-class baseline</td><td>95.28%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/xgb_fig_confusion.png" alt="Confusion matrix, XGBoost">
+  <figcaption><b>Confusion matrix, XGBoost.</b> Of 951 crash complaints in the test set, 326 are found and 625 are missed, while 372 of the 19,203 non-crash complaints are wrongly flagged. It finds slightly more crashes than gradient boosting at the cost of a few more false alarms.</figcaption>
+</figure>
+
+<p>On the full test set XGBoost reaches an F1 of 0.395 and the best ranking of
+any attribute-based model, with a test average precision of 0.383. At the default
+cut-off it is also the most accurate attribute-based model on the site, at
+95.87%, and one of only two attribute-based models to beat the 95.28%
+majority-class baseline, alongside gradient boosting at its own default cut-off, but it
+achieves that by flagging very few complaints, which is why the tuned cut-off is
+the version carried forward.</p>
+
+<figure>
+  <img src="figures/xgb_fig_importance.png" alt="XGBoost feature importance">
+  <figcaption><b>XGBoost feature importance.</b> Each bar is the share of the total loss reduction achieved by splits on that feature. Whether the complaint concerns airbags accounts for 57% on its own, followed by speed control, brakes and engine; the overall crash-test rating does not appear in the top twelve.</figcaption>
+</figure>
+
+<h3>Every supervised model on one test set</h3>
+
+<p>The site has seven crash classifiers in two families. Three read the owner's
+<b>narrative text</b> (Naive Bayes in two forms, and logistic regression), each
+tested on 20,821 complaints. Four read the <b>vehicle and report
+attributes</b> (the decision tree, AdaBoost, gradient boosting and XGBoost), each
+tested on 20,154. To compare them all on literally the same complaints, the
+comparison uses the <b>5,045 complaints that appear in both test sets</b>. No model
+was trained on any of them, so this is a genuine held-out set for every model.
+Each model was refitted with the settings already fixed on its own tab, nothing
+was re-tuned, and each one reproduced its published result on its own test set
+before being scored here. The common set contains 291 crashes, 5.77%. Linear
+regression is not included because it predicts a vehicle's crash rate rather than
+whether a single complaint involved a crash.</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>Reads</th><th>Accuracy</th><th>Precision (Crash)</th><th>Recall (Crash)</th><th>F1 (Crash)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Logistic regression (Part 4)</b></td><td>narrative</td><td><b>97.58%</b></td><td><b>0.863</b></td><td>0.691</td><td><b>0.767</b></td></tr>
+    <tr><td>Bernoulli Naive Bayes (Part 3)</td><td>narrative</td><td>95.28%</td><td>0.564</td><td>0.804</td><td>0.663</td></tr>
+    <tr><td>Multinomial Naive Bayes (Part 3)</td><td>narrative</td><td>94.49%</td><td>0.514</td><td><b>0.818</b></td><td>0.631</td></tr>
+    <tr><td>XGBoost (Part 5)</td><td>attributes</td><td>94.33%</td><td>0.514</td><td>0.326</td><td>0.399</td></tr>
+    <tr><td>Gradient boosting (Part 5)</td><td>attributes</td><td>94.33%</td><td>0.514</td><td>0.323</td><td>0.397</td></tr>
+    <tr><td>AdaBoost (Part 4)</td><td>attributes</td><td>94.07%</td><td>0.476</td><td>0.275</td><td>0.349</td></tr>
+    <tr><td>Decision tree (Part 3)</td><td>attributes</td><td>87.29%</td><td>0.223</td><td>0.485</td><td>0.306</td></tr>
+    <tr><td>Majority-class baseline</td><td>&mdash;</td><td>94.23%</td><td>0.000</td><td>0.000</td><td>0.000</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/cmp_fig_all_models.png" alt="Every supervised model scored on the same 5,045 test complaints">
+  <figcaption><b>Every supervised model scored on the same 5,045 test complaints.</b> The three models that read the narrative occupy the top three places, and the four that read only vehicle attributes the bottom four. Within each family the more flexible methods do better, but no attribute-based model comes close to any text-based one.</figcaption>
+</figure>
+
+<p><b>Logistic regression did best, and by a wide margin.</b> Its F1 of 0.767 is
+0.104 ahead of the next model, Bernoulli Naive Bayes at 0.663, and nearly double
+the best attribute-based model, XGBoost at 0.399, a difference of 0.368. It is
+also the only model whose accuracy clearly beats the 94.23% achieved by always
+answering "no crash", at 97.58%, and when it flags a complaint as a crash it is
+right 86% of the time. Naive Bayes finds slightly more crashes, 80&ndash;82% against
+69%, but raises far more false alarms to do it.</p>
+
+<p>Among the attribute-based models, <b>XGBoost and gradient boosting are
+effectively tied</b>: 0.399 against 0.397 here, while on their own full test set
+the order is reversed, 0.397 for gradient boosting against 0.395. A difference of
+two or three thousandths is well inside the variation from one sample of
+complaints to another, so the honest reading is that both boosted-tree methods
+extract about the same amount from the attributes, roughly 14% more than AdaBoost
+and 30% more than a single tree. The decisive difference on this site is not
+between algorithms but between what the models are allowed to read.</p>
+
+<h2>Conclusions</h2>
+
+<p>XGBoost confirmed what the gradient boosting tab found and settled where the
+limit lies. Adding a penalty for complicated trees and stopping as soon as a
+validation set stopped improving produced the best-ranked attribute-based model on
+the site, but its crash-finding performance ended up level with gradient boosting
+rather than above it. Two very different ways of building and controlling the
+trees arrived at the same place, which suggests that place is close to the most
+that a vehicle's make, rating, age, equipment and failing part can reveal about
+whether a particular incident ended in a crash.</p>
+
+<p>The importance chart makes that limit concrete. More than half of everything
+XGBoost learned came from a single fact: whether the complaint concerned the
+airbags. Speed control and brakes added a little more, and everything else,
+including the official crash-test rating, contributed almost nothing. Whether
+something ended in a collision depends on which part failed, not on how the
+vehicle scored in a laboratory.</p>
+
+<p>The comparison across every model puts that in perspective. The three models
+that read what owners wrote all beat the four that know only about the vehicle,
+and the best of them, a method simple enough to explain in a paragraph, picks out
+seven crash reports in ten and is right more than eight times in ten when it raises
+an alarm. For anyone trying to find the dangerous incidents in a large pile of
+safety reports, the clear conclusion is to read the reports; the vehicle's
+specifications, however elaborately analysed, are a poor substitute for the
+testimony of the person who was there.</p>
 </main>
 <footer><div class="wrap">
   <p>Rajeshwar Rengeswaran, CSCI 5612 Machine Learning project.</p>

@@ -1,26 +1,4 @@
-"""
-regression_analysis.py  --  CSCI 5612 Project, Module 4 Part 4
-Linear and logistic regression.
 
-Two separate questions, one per model:
-
-  LINEAR   (numeric target)  For each model-year with at least 20 complaints,
-           what share of its complaints involve a crash? Predicted from the
-           vehicle's crash-test ratings, equipment and ownership record.
-
-  LOGISTIC (two-class label) Did this complaint involve a crash? Predicted
-           from the narrative text, on exactly the same complaints, the same
-           word-count matrix and the same train/test split as the Naive Bayes
-           tab, so the two classifiers can be compared directly.
-
-Settings are chosen with cross-validation inside the training set only. The
-test set is used once, at the end, to score the fixed models.
-
-Outputs:
-    data/clean/reg_linear_*.csv       data, split, CV grid, coefficients, metrics
-    data/clean/reg_logistic_*.csv     split samples, CV grid, coefficients, metrics
-    figures/reg_*.png                 concepts, data images, results
-"""
 
 from pathlib import Path
 

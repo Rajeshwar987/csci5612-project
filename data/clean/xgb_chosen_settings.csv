@@ -1,0 +1,2 @@
+max_depth,reg_lambda,n_trees,learning_rate,early_stopping_patience,threshold,val_log_loss,val_accuracy,val_avg_precision,val_f1_at_threshold
+6,10.0,242,0.05,100,0.22797,0.1413,0.95791,0.39295,0.41311

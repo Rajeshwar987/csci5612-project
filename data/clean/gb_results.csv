@@ -1,0 +1,6 @@
+model,accuracy,precision_crash,recall_crash,f1_crash
+"Gradient boosting (95 trees, depth 5, lr 0.1)",0.9527,0.4976,0.3302,0.397
+"AdaBoost (126 stumps, lr 1)",0.9481,0.4281,0.2944,0.3489
+"Part 3 decision tree (gini, depth 3)",0.8822,0.1992,0.4953,0.2841
+Majority-class baseline,0.9528,0.0,0.0,0.0
+Gradient boosting at the default cut-off 0.5,0.9578,0.6825,0.1966,0.3053

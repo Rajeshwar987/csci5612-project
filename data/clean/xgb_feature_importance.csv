@@ -1,0 +1,30 @@
+,gain_share
+cmp_AIR BAGS,0.57212
+cmp_VEHICLE SPEED CONTROL,0.09287
+cmp_SERVICE BRAKES,0.05295
+cmp_ENGINE,0.03811
+cmp_VISIBILITY/WIPER,0.02245
+cmp_FUEL/PROPULSION SYSTEM,0.01858
+cmp_FORWARD COLLISION AVOIDANCE,0.01641
+cmp_STEERING,0.01337
+vehicle_age,0.0128
+rollover_prob,0.01236
+has_fcw,0.0122
+cmp_ELECTRICAL SYSTEM,0.01129
+days_to_report,0.01052
+cmp_STRUCTURE,0.01001
+overall_rating,0.0099
+seg_Sedan,0.00981
+cmp_POWER TRAIN,0.00854
+n_recalls,0.00797
+cmp_OTHER,0.00754
+seg_SUV,0.00742
+summary_words,0.00731
+seg_Electric,0.00729
+cmp_UNKNOWN OR OTHER,0.00708
+model_year,0.00661
+has_ldw,0.00545
+seg_Minivan,0.00533
+seg_Hybrid,0.00524
+seg_Truck,0.00425
+seg_Luxury,0.00422

@@ -1,0 +1,30 @@
+,importance
+cmp_AIR BAGS,0.37749
+days_to_report,0.11133
+vehicle_age,0.10241
+summary_words,0.08786
+rollover_prob,0.08766
+n_recalls,0.0517
+cmp_VEHICLE SPEED CONTROL,0.04656
+cmp_SERVICE BRAKES,0.03006
+model_year,0.02565
+has_fcw,0.0177
+overall_rating,0.00921
+cmp_STEERING,0.00636
+seg_Minivan,0.00472
+cmp_ENGINE,0.00469
+seg_Sedan,0.00455
+cmp_POWER TRAIN,0.00442
+cmp_FORWARD COLLISION AVOIDANCE,0.00417
+cmp_VISIBILITY/WIPER,0.00347
+seg_Hybrid,0.00321
+seg_Luxury,0.00286
+seg_SUV,0.00259
+has_ldw,0.00252
+cmp_FUEL/PROPULSION SYSTEM,0.00204
+cmp_STRUCTURE,0.00198
+seg_Truck,0.00133
+cmp_UNKNOWN OR OTHER,0.00123
+cmp_ELECTRICAL SYSTEM,0.00094
+cmp_OTHER,0.0008
+seg_Electric,0.00049

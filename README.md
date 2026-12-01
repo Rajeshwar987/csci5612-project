@@ -64,6 +64,10 @@ code/
   decision_tree_analysis.py   three decision trees
   regression_analysis.py      linear and logistic regression
   adaboost_analysis.py        AdaBoost with decision stumps
+  gradient_boosting_analysis.py  gradient boosting
+  xgboost_analysis.py         XGBoost with early stopping
+  model_comparison.py         every classifier on one common test set
+  conclusions_figures.py      plain-language figures for the Conclusions
   build_site.py               generate the website
 notebooks/                    one annotated notebook per method, with outputs
 data/
@@ -88,6 +92,10 @@ py code/naive_bayes_analysis.py
 py code/decision_tree_analysis.py
 py code/regression_analysis.py
 py code/adaboost_analysis.py
+py code/gradient_boosting_analysis.py
+py code/xgboost_analysis.py
+py code/model_comparison.py
+py code/conclusions_figures.py
 py code/build_site.py
 ```
 
@@ -115,3 +123,4 @@ stored in this repository.
 | 2 | Clustering and PCA | Complete |
 | 3 | Naive Bayes and Decision Trees | Complete |
 | 4 | Regression (linear and logistic) and AdaBoost | Complete |
+| 5 | Gradient boosting, XGBoost, Q&A and Conclusions | Complete |

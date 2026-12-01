@@ -1,0 +1,2 @@
+learning_rate,max_depth,n_trees,threshold,val_log_loss,val_avg_precision,val_f1_at_threshold
+0.1,5,95,0.26045,0.14295,0.37842,0.41794

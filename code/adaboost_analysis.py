@@ -1,23 +1,4 @@
-"""
-adaboost_analysis.py  --  CSCI 5612 Project, Module 4 Part 4
-AdaBoost with decision stumps.
 
-Task: the same label as the Naive Bayes, Decision Tree and logistic regression
-work - did this complaint involve a crash - predicted from the structured
-attributes of the vehicle and the report. The feature matrix and the 75/25
-train/test split are rebuilt exactly as on the Decision Trees tab (verified
-against its published samples), so AdaBoost and the Part 3 tree are scored on
-the very same 20,154 test complaints.
-
-Settings (number of rounds and learning rate) are chosen on a validation set
-carved out of the training set. The test set is used once, to score the
-fixed model.
-
-Outputs:
-    data/clean/ada_*.csv      labelled sample, split samples, validation
-                              curves, chosen settings, stump table, metrics
-    figures/ada_*.png         concepts, data images, results
-"""
 
 from pathlib import Path
 
